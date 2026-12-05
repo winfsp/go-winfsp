@@ -152,7 +152,7 @@ func notifyBuffer(infos []NotifyInfo) ([]byte, error) {
 	off := 0
 	for i, info := range infos {
 		size := notifyInfoHeaderSize + len(names[i])*SIZEOF_WCHAR
-		binary.LittleEndian.PutUint16(buf[off:], uint16(size)) // Size
+		binary.LittleEndian.PutUint16(buf[off:], uint16(size))  // Size
 		binary.LittleEndian.PutUint32(buf[off+4:], info.Filter) // Filter
 		binary.LittleEndian.PutUint32(buf[off+8:], info.Action) // Action
 		for j, c := range names[i] {
